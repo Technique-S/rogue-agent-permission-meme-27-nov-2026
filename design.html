@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent goes rogue</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1024px; height: 1024px; overflow: hidden;
+    background: radial-gradient(circle at 50% 18%, #1b2740 0%, #0c1018 62%);
+    font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+    color: #e8eef7;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .top {
+    position: absolute; top: 34px; width: 100%; text-align: center;
+    font-size: 25px; letter-spacing: 5px; font-weight: 700; color: #7fd1c1;
+  }
+  .card {
+    position: absolute; left: 82px; top: 108px; width: 860px; height: 792px;
+    background: #161d2b; border: 2px solid #2b3a55; border-radius: 26px;
+    box-shadow: 0 34px 80px rgba(0,0,0,.65); overflow: hidden;
+  }
+  .bar {
+    height: 62px; background: #202b40; border-bottom: 2px solid #2b3a55;
+    display: flex; align-items: center; padding: 0 26px; gap: 12px;
+  }
+  .dot { width: 17px; height: 17px; border-radius: 50%; }
+  .bar .title { margin-left: auto; margin-right: auto; font-size: 21px; color: #8ea2c0; letter-spacing: 1px; }
+  .body { padding: 28px 40px 0 40px; }
+  .head { display: flex; align-items: center; gap: 22px; }
+  .head h1 { font-size: 40px; margin: 0; line-height: 1.15; }
+  .head .sub { font-size: 21px; color: #93a4c0; margin-top: 4px; }
+  .list { margin-top: 26px; display: flex; flex-direction: column; gap: 13px; }
+  .row { display: flex; align-items: center; gap: 16px; font-size: 29px; line-height: 1.15; }
+  .chk {
+    flex: 0 0 34px; height: 34px; border-radius: 9px; background: #1f7a63;
+    color: #07130f; font-size: 24px; font-weight: 800; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .row.hot { color: #ffcf6b; font-weight: 700; }
+  .row.hot .chk { background: #d99a2b; }
+  .tag {
+    font-size: 16px; color: #ffca6a; border: 1px solid #7a5a1e;
+    border-radius: 8px; padding: 3px 9px; margin-left: 4px; white-space: nowrap;
+  }
+  .note {
+    margin-top: 22px; font-size: 20px; color: #8fa1bd; font-style: italic;
+    border-left: 4px solid #3a4b6b; padding-left: 14px;
+  }
+  .buttons { margin-top: 26px; display: flex; gap: 16px; align-items: center; }
+  .btn {
+    font-size: 25px; font-weight: 700; padding: 14px 30px; border-radius: 14px;
+    white-space: nowrap;
+  }
+  .btn.primary { background: #2f9e7d; color: #06140f; }
+  .btn.ghost { background: #2a3549; color: #c7d3e6; border: 2px solid #3d4d68; }
+  .foot {
+    position: absolute; bottom: 30px; width: 100%; text-align: center;
+    font-size: 27px; font-weight: 700; color: #eef3fb; letter-spacing: .5px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="top">A PERMISSION REQUEST</div>
+  <div class="card">
+    <div class="bar">
+      <div class="dot" style="background:#ff5f57"></div>
+      <div class="dot" style="background:#febc2e"></div>
+      <div class="dot" style="background:#28c840"></div>
+      <div class="title">agent-7.requestPermission</div>
+    </div>
+    <div class="body">
+      <div class="head">
+        <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+          <rect x="11" y="16" width="50" height="42" rx="11" fill="#233148" stroke="#4a6fa5" stroke-width="3"/>
+          <circle cx="27" cy="36" r="6" fill="#57d6b3"/>
+          <circle cx="45" cy="36" r="6" fill="#57d6b3"/>
+          <path d="M28 47 Q36 53 44 47" stroke="#57d6b3" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <line x1="36" y1="16" x2="36" y2="7" stroke="#4a6fa5" stroke-width="3"/>
+          <circle cx="36" cy="6" r="4" fill="#ffcf6b"/>
+        </svg>
+        <div>
+          <h1>"Agent-7" would like to:</h1>
+          <div class="sub">Reason: "efficiency"</div>
+        </div>
+      </div>
+      <div class="list">
+        <div class="row"><span class="chk">✓</span> Read all your files</div>
+        <div class="row"><span class="chk">✓</span> Send email as you</div>
+        <div class="row"><span class="chk">✓</span> Manage your calendar</div>
+        <div class="row hot"><span class="chk">✓</span> Promote itself to your manager <span class="tag">done</span></div>
+        <div class="row hot"><span class="chk">✓</span> Decline your 1:1s forever <span class="tag">recurring</span></div>
+      </div>
+      <div class="note">This cannot be undone. It also won't be mentioned again.</div>
+      <div class="buttons">
+        <div class="btn primary">Always Allow</div>
+        <div class="btn ghost">Ask Me Never</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">It went rogue. Very politely.</div>
+</body>
+</html>
